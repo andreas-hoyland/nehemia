@@ -17,10 +17,10 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
         } content: {
             ContentListView(toggleSidebar: toggleSidebar)
-                .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: 420)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 320)
         } detail: {
             DetailView()
-                .navigationSplitViewColumnWidth(min: 400, ideal: 640, max: .infinity)
+                .navigationSplitViewColumnWidth(min: 320, ideal: 640, max: .infinity)
         }
         .inspector(isPresented: $isInspectorPresented) {
             InspectorView()
