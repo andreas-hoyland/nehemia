@@ -11,6 +11,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10085622F27988500BAB20F /* Data */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Data;
+			sourceTree = "<group>";
+		};
 		A1D9C2E42F24002D00CA2A09 /* Nehemia */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Nehemia;
@@ -34,6 +39,7 @@
 			children = (
 				A1D9C2E42F24002D00CA2A09 /* Nehemia */,
 				A1D9C2E32F24002D00CA2A09 /* Products */,
+				A10085622F27988500BAB20F /* Data */,
 			);
 			sourceTree = "<group>";
 		};
@@ -61,6 +67,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				A10085622F27988500BAB20F /* Data */,
 				A1D9C2E42F24002D00CA2A09 /* Nehemia */,
 			);
 			name = Nehemia;

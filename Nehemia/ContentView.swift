@@ -10,14 +10,14 @@ import SwiftUI
 struct ContentView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var isInspectorPresented = false
-
+    
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
         } content: {
             ContentListView(toggleSidebar: toggleSidebar)
-                .navigationSplitViewColumnWidth(min: 260, ideal: 320)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: .infinity)
         } detail: {
             DetailView()
                 .navigationSplitViewColumnWidth(min: 320, ideal: 640, max: .infinity)
@@ -43,38 +43,38 @@ struct ContentView: View {
     }
 }
 
-private struct SidebarView: View {
-    var body: some View {
-        List { }
-            .listStyle(.sidebar)
-            .scrollContentBackground(.visible)
-            .background(sidebarBackground)
-    }
-
-    private var sidebarBackground: Color {
-        Color(nsColor: .windowBackgroundColor)
-    }
-}
-
 private struct ContentListView: View {
     let toggleSidebar: () -> Void
-
+    
     var body: some View {
         VStack(spacing: 0) {
-            ColumnToolbar(leading: dummyButton, trailing: EmptyView())
+            ColumnToolbar(
+                leading: HStack(){
+                    linineButton
+                    newlineButton
+                    },
+                trailing: linineButton)
                 .frame(minHeight: 32)
             Divider()
-            List { }
-                .listStyle(.plain)
-                .scrollContentBackground(.visible)
-                .background(contentBackground)
+
+            VerseListView(verses: Verse.examples())
+            //ChapterView(verses: Verse.examples())
+        
+
         }
     }
 
-    private var dummyButton: some View {
+    private var linineButton: some View {
         Button(action: {}) {
             Image(systemName: "list.dash")
-        }
+        }.tag(String("newline"))
+            .buttonStyle(.plain)
+    }
+    
+    private var newlineButton: some View {
+        Button(action: {}) {
+            Image(systemName: "text.alignleft")
+        }.tag(String("inline"))
         .buttonStyle(.plain)
     }
 
@@ -109,8 +109,12 @@ private struct DetailView: View {
 
 private struct InspectorView: View {
     var body: some View {
-        VStack { }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        VStack {
+            
+        }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+                
+            
     }
 }
 
